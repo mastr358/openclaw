@@ -6,7 +6,7 @@ import { inspect } from "node:util";
 import type { OpenClawConfig } from "../config/config.js";
 import type { RuntimeEnv } from "../runtime.js";
 import type { NodeManagerChoice, OnboardMode, ResetScope } from "./onboard-types.js";
-import { DEFAULT_AGENT_WORKSPACE_DIR, ensureAgentWorkspace } from "../agents/workspace.js";
+import { getDefaultAgentWorkspaceDir, ensureAgentWorkspace } from "../agents/workspace.js";
 import { CONFIG_PATH } from "../config/config.js";
 import { resolveSessionTranscriptsDirForAgent } from "../config/sessions.js";
 import { callGateway } from "../gateway/call.js";
@@ -430,7 +430,7 @@ function summarizeError(err: unknown): string {
   return line.length > 120 ? `${line.slice(0, 119)}…` : line;
 }
 
-export const DEFAULT_WORKSPACE = DEFAULT_AGENT_WORKSPACE_DIR;
+export const DEFAULT_WORKSPACE = getDefaultAgentWorkspaceDir();
 
 export function resolveControlUiLinks(params: {
   port: number;

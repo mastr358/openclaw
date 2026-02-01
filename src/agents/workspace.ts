@@ -17,6 +17,15 @@ export function resolveDefaultAgentWorkspaceDir(
   return path.join(homedir(), ".openclaw", "workspace");
 }
 
+/**
+ * Lazy accessor — re-evaluates os.homedir() each call so stale HOME values
+ * (e.g. from a Docker-contaminated env) don't persist across the process lifetime.
+ */
+export function getDefaultAgentWorkspaceDir(): string {
+  return resolveDefaultAgentWorkspaceDir();
+}
+
+/** @deprecated Use {@link getDefaultAgentWorkspaceDir} to avoid stale module-level HOME. */
 export const DEFAULT_AGENT_WORKSPACE_DIR = resolveDefaultAgentWorkspaceDir();
 export const DEFAULT_AGENTS_FILENAME = "AGENTS.md";
 export const DEFAULT_SOUL_FILENAME = "SOUL.md";
@@ -135,7 +144,7 @@ export async function ensureAgentWorkspace(params?: {
   heartbeatPath?: string;
   bootstrapPath?: string;
 }> {
-  const rawDir = params?.dir?.trim() ? params.dir.trim() : DEFAULT_AGENT_WORKSPACE_DIR;
+  const rawDir = params?.dir?.trim() ? params.dir.trim() : getDefaultAgentWorkspaceDir();
   const dir = resolveUserPath(rawDir);
   await fs.mkdir(dir, { recursive: true });
 

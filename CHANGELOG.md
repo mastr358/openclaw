@@ -2,6 +2,20 @@
 
 Docs: https://docs.openclaw.ai
 
+## martin/custom (local fork)
+
+### Changes
+
+- Infra: add Tailscale sidecar, gcloud SDK, gogcli, Tesseract OCR, Clawdrive NAS mount, Meetings volume, and healthcheck to Docker setup.
+- Config: add MCP (Model Context Protocol) server support — config schema, client lifecycle, and tool adapter.
+- Media: add Tesseract OCR text extraction module (`src/media/ocr.ts`).
+- Docs: add MCP servers documentation (`docs/mcp.md`).
+
+### Fixes
+
+- Agents: use lazy accessor for default workspace dir to avoid stale HOME in Docker environments.
+- Sessions: guard against stale session file paths from a different environment (already merged upstream).
+
 ## 2026.2.2
 
 ### Changes

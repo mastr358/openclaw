@@ -176,3 +176,26 @@
 - Publish: `npm publish --access public --otp="<otp>"` (run from the package dir).
 - Verify without local npmrc side effects: `npm view <pkg> version --userconfig "$(mktemp)"`.
 - Kill the tmux session after publish.
+
+## Local Fork (martin/custom)
+
+This branch contains local customizations on top of upstream `openclaw/openclaw`.
+
+### Branch workflow
+
+- `main` tracks upstream (read-only). Update with `git fetch upstream && git merge upstream/main main`.
+- `martin/custom` holds our customizations. Rebase onto main periodically: `git checkout martin/custom && git rebase main`.
+- `origin` = our fork, `upstream` = openclaw/openclaw.
+
+### Docker deployment (macOS)
+
+- Dockerfile adds: Tailscale, gcloud SDK, gogcli, Tesseract OCR on top of upstream base.
+- docker-compose.yml adds: Tailscale sidecar, Clawdrive NAS mount, Meetings volume, gogcli/gcloud config mounts, healthcheck, Perplexity API key.
+- Clawdrive NAS volume (`/Volumes/Clawdrive`) is bind-mounted into the container. If the SMB share disconnects while the container is running, the mount goes stale — use `docker compose up -d --force-recreate openclaw-gateway` to fix.
+- Config dir: `~/.openclaw`, workspace: `~/.openclaw/workspace`.
+
+### Custom modules
+
+- `src/media/ocr.ts` — Tesseract OCR text extraction.
+- `src/mcp/*` — MCP (Model Context Protocol) client, tool adapter, config types, tests.
+- `docs/mcp.md` — MCP documentation.
